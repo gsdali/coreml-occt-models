@@ -35,7 +35,15 @@ public final class LayoutDetector {
     ) throws {
         let root = directory ?? URL(fileURLWithPath: "artefacts", isDirectory: true)
         let url = root.appendingPathComponent("DETRResnet50SemanticSegmentationF16.mlpackage")
-        self.model = try MLModel(contentsOf: url, configuration: configuration)
+        self.model = try Self.loadModel(at: url, configuration: configuration)
+    }
+
+    static func loadModel(at url: URL, configuration: MLModelConfiguration) throws -> MLModel {
+        if url.pathExtension == "mlmodelc" {
+            return try MLModel(contentsOf: url, configuration: configuration)
+        }
+        let compiled = try MLModel.compileModel(at: url)
+        return try MLModel(contentsOf: compiled, configuration: configuration)
     }
 
     public static func defaultConfig() -> MLModelConfiguration {

@@ -32,7 +32,7 @@ public final class DrawingEmbedder {
     ) throws {
         let root = directory ?? URL(fileURLWithPath: "artefacts", isDirectory: true)
         let imgURL = root.appendingPathComponent("mobileclip_s2_image.mlpackage")
-        self.imageEncoder = try MLModel(contentsOf: imgURL, configuration: configuration)
+        self.imageEncoder = try Self.loadModel(at: imgURL, configuration: configuration)
         self.textEncoderURL = root.appendingPathComponent("mobileclip_s2_text.mlpackage")
         self.configuration = configuration
     }
@@ -86,9 +86,17 @@ public final class DrawingEmbedder {
 
     private func loadTextEncoder() throws -> MLModel {
         if let e = _textEncoder { return e }
-        let e = try MLModel(contentsOf: textEncoderURL, configuration: configuration)
+        let e = try Self.loadModel(at: textEncoderURL, configuration: configuration)
         _textEncoder = e
         return e
+    }
+
+    static func loadModel(at url: URL, configuration: MLModelConfiguration) throws -> MLModel {
+        if url.pathExtension == "mlmodelc" {
+            return try MLModel(contentsOf: url, configuration: configuration)
+        }
+        let compiled = try MLModel.compileModel(at: url)
+        return try MLModel(contentsOf: compiled, configuration: configuration)
     }
 
     private static func extractVector(from output: MLFeatureProvider) -> [Float] {

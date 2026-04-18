@@ -63,9 +63,19 @@ public final class SAMSegmenter {
         let encURL = root.appendingPathComponent("SAM2TinyImageEncoderFLOAT16.mlpackage")
         let promptURL = root.appendingPathComponent("SAM2TinyPromptEncoderFLOAT16.mlpackage")
         let decURL = root.appendingPathComponent("SAM2TinyMaskDecoderFLOAT16.mlpackage")
-        self.imageEncoder = try MLModel(contentsOf: encURL, configuration: configuration)
-        self.promptEncoder = try MLModel(contentsOf: promptURL, configuration: configuration)
-        self.maskDecoder = try MLModel(contentsOf: decURL, configuration: configuration)
+        self.imageEncoder = try Self.loadModel(at: encURL, configuration: configuration)
+        self.promptEncoder = try Self.loadModel(at: promptURL, configuration: configuration)
+        self.maskDecoder = try Self.loadModel(at: decURL, configuration: configuration)
+    }
+
+    /// Load a CoreML model from either a raw `.mlpackage` (compiled on the fly) or a
+    /// pre-compiled `.mlmodelc` bundle.
+    static func loadModel(at url: URL, configuration: MLModelConfiguration) throws -> MLModel {
+        if url.pathExtension == "mlmodelc" {
+            return try MLModel(contentsOf: url, configuration: configuration)
+        }
+        let compiled = try MLModel.compileModel(at: url)
+        return try MLModel(contentsOf: compiled, configuration: configuration)
     }
 
     public static func defaultConfig() -> MLModelConfiguration {

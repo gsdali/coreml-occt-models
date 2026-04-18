@@ -47,7 +47,15 @@ public final class EngineeringVLM {
     ) throws {
         let root = directory ?? URL(fileURLWithPath: "artefacts", isDirectory: true)
         let encURL = root.appendingPathComponent("fastvithd.mlpackage")
-        self.visionEncoder = try MLModel(contentsOf: encURL, configuration: configuration)
+        self.visionEncoder = try Self.loadModel(at: encURL, configuration: configuration)
+    }
+
+    static func loadModel(at url: URL, configuration: MLModelConfiguration) throws -> MLModel {
+        if url.pathExtension == "mlmodelc" {
+            return try MLModel(contentsOf: url, configuration: configuration)
+        }
+        let compiled = try MLModel.compileModel(at: url)
+        return try MLModel(contentsOf: compiled, configuration: configuration)
     }
 
     public static func defaultConfig() -> MLModelConfiguration {
