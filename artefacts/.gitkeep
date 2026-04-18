@@ -1,0 +1,5 @@
+Artefacts land here after running scripts/download_artefacts.sh and
+scripts/export_fastvlm_vision.sh. The .mlpackage files themselves are
+git-ignored (see ../.gitignore) — they're fetched from Apple's
+HuggingFace repos at pinned commits recorded in NOTICE and in
+scripts/download_artefacts.sh.

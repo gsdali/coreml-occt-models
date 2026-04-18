@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coreml-occt-models"
+version = "0.1.0"
+description = "Python bridges for Apple's CoreML vision models, optimised for engineering drawing workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "gsdali"}]
+dependencies = [
+    "coremltools>=8.0",
+    "pillow>=10.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+clip = ["open_clip_torch>=2.24"]
+fastvlm = ["mlx-lm>=0.19"]
+
+[project.scripts]
+coreml-occt = "coreml_occt_models.cli:main"
+
+[tool.setuptools]
+package-dir = {"coreml_occt_models" = "Python"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["Python*"]

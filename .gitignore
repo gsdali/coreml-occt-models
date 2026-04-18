@@ -1,0 +1,30 @@
+# SwiftPM build output
+.build/
+.swiftpm/
+Package.resolved
+
+# Xcode
+*.xcodeproj/
+DerivedData/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Artefacts — produced by scripts/download_artefacts.sh and
+# scripts/export_fastvlm_vision.sh. We keep artefacts/ tracked (so
+# users know where things land) but ignore the packages themselves,
+# which can exceed LFS quotas. A .gitkeep sentinel preserves the dir.
+artefacts/*.mlpackage
+artefacts/.fastvlm_export/
+.fastvlm_export/
+
+# FastVLM scratch
+.fastvlm_export/

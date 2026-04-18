@@ -1,0 +1,65 @@
+coreml-occt-models — Third-Party Notices and License Matrix
+============================================================
+
+This repository distributes convenience wrappers (Swift + Python)
+around four CoreML models produced by Apple. The wrapper code is
+MIT-licensed (see LICENSE). Each upstream model is governed by its
+own license, reproduced below.
+
+IMPORTANT: Downstream consumers must review the upstream license for
+every model they use. This matters *especially* for MobileCLIP and
+FastVLM, which are distributed under the Apple Sample Code License
+(ASCL). ASCL is more restrictive than MIT or Apache-2.0.
+
+License matrix
+--------------
+
+| Model                              | Upstream                                           | Pinned commit                                  | License                       |
+|------------------------------------|----------------------------------------------------|------------------------------------------------|-------------------------------|
+| SAM 2 tiny (encoder/prompt/decoder)| apple/coreml-sam2-tiny                             | 6d04587b4937500c26afbdeeb9777a336efaeef6       | Apache-2.0                    |
+| MobileCLIP S2 (image + text)       | apple/coreml-mobileclip                            | 3e0a7bfb9fe83da8a3efaa3fd8f7df24214bb947       | Apple Sample Code License     |
+| FastVLM 1.5B (vision encoder)      | apple/FastVLM-1.5B + apple/ml-fastvlm export script| dd6608dfa0e17b050e1dde2856c3437fcba197ac       | Apple Sample Code License     |
+| DETR ResNet-50 (semantic seg.)     | apple/coreml-detr-semantic-segmentation            | 7c771f8867a479d1441ac5fb0a8de31feea76bb6       | Apache-2.0                    |
+
+SAM 2 (tiny) — Apache-2.0
+-------------------------
+Source: https://huggingface.co/apple/coreml-sam2-tiny
+Original paper: Ravi et al., "SAM 2: Segment Anything in Images and Videos", 2024.
+The upstream ships the full Apache-2.0 license text alongside the model.
+
+DETR ResNet-50 — Apache-2.0
+---------------------------
+Source: https://huggingface.co/apple/coreml-detr-semantic-segmentation
+Original paper: Carion et al., "End-to-End Object Detection with Transformers", ECCV 2020.
+
+MobileCLIP S2 — Apple Sample Code License (ASCL)
+------------------------------------------------
+Source: https://huggingface.co/apple/coreml-mobileclip
+Original paper: Vasu et al., "MobileCLIP: Fast Image-Text Models through
+Multi-Modal Reinforced Training", CVPR 2024.
+
+The ASCL is more restrictive than MIT/Apache. Key constraints (non-
+exhaustive; read the full license shipped with the upstream model):
+
+  - The software is provided "for the sole purpose of designing,
+    developing, testing, and debugging your applications".
+  - No warranties, limited liability, typical Apple sample-code terms.
+  - Redistribution of the model weights carries the same license.
+
+We redistribute the .mlpackage files under ASCL via the download
+script in scripts/download_artefacts.sh; downstream consumers must
+comply with ASCL when using MobileCLIP outputs in their own products.
+
+FastVLM 1.5B — Apple Sample Code License (ASCL)
+-----------------------------------------------
+Sources:
+  - https://huggingface.co/apple/FastVLM-1.5B (safetensors checkpoint)
+  - https://github.com/apple/ml-fastvlm (vision-encoder export script;
+    produces fastvithd.mlpackage)
+  - https://huggingface.co/apple/FastVLM-1.5B-int8 (MLX-quantised
+    decoder weights, used by Python/fastvlm_bridge.py for end-to-end)
+
+Same ASCL constraints as MobileCLIP. The vision encoder is NOT
+pre-built by Apple on HuggingFace; users must run
+scripts/export_fastvlm_vision.sh to produce fastvithd.mlpackage from
+the safetensors checkpoint using Apple's own export harness.

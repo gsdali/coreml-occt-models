@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "generated_on": null,
+  "hardware": null,
+  "os": null,
+  "notes": "Populated by running the four bench-* executables. Values below are the schema; run `scripts/run_benchmarks.sh` on an M-series Mac to fill them in.",
+  "runs": {
+    "sam2_tiny": {
+      "artefact": "SAM2Tiny{Image,Prompt,Mask}*FLOAT16.mlpackage",
+      "input_size": [1024, 1024],
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "iterations": null,
+      "dispatch": null
+    },
+    "mobileclip_s2_image": {
+      "artefact": "mobileclip_s2_image.mlpackage",
+      "input_size": [256, 256],
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "iterations": null,
+      "dispatch": null
+    },
+    "fastvlm_vision_encoder": {
+      "artefact": "fastvithd.mlpackage",
+      "input_size": [1024, 1024],
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "iterations": null,
+      "dispatch": null,
+      "note": "Vision encoder only. Decoder runs via MLX on GPU — see Python/fastvlm_bridge.py."
+    },
+    "detr_resnet50_seg": {
+      "artefact": "DETRResnet50SemanticSegmentationF16.mlpackage",
+      "input_size": [448, 448],
+      "mean_ms": null,
+      "p50_ms": null,
+      "p95_ms": null,
+      "iterations": null,
+      "dispatch": null
+    }
+  }
+}
